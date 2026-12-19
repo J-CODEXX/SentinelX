@@ -387,6 +387,13 @@ SentinelX/
 │   ├── evidence/
 │   └── reports/
 │
+|── screenshot/
+|   ├── user/
+│   ├── supermod/
+|   └── analyst/
+│   
+|   
+|
 ├── schema.sql
 ├── build.bat
 ├── run.bat
@@ -520,6 +527,20 @@ Analytics
 into a single application.
 
 ---
+
+
+## Screenshots
+
+
+
+### Dashboard
+![Dashboard](screenshots/dashboard)
+
+### Analyst Panel
+![Analyst Panel](screenshots/analyst)
+
+### Supermod Panel
+![Supermod Panel](screenshots/supermod)
 
 ## 🚀 Future Enhancements
 
