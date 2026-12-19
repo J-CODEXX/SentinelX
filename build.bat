@@ -1,16 +1,27 @@
 @echo off
 setlocal enabledelayedexpansion
 echo ================================================================================
-echo           CYBERSENTINEL SOC PLATFORM — BUILD AND COMPILATION SCRIPT
+echo           CYBERSENTINEL SOC PLATFORM -- BUILD AND COMPILATION SCRIPT
 echo ================================================================================
 echo.
 
-if not exist bin mkdir bin
+echo [1/3] Cleaning previous compiled classes...
+if exist bin rmdir /s /q bin
+mkdir bin
+if %errorlevel% neq 0 (
+    echo [ERROR] Could not recreate bin\ directory.
+    exit /b 1
+)
 
-echo [1/2] Discovering Java source files...
+echo [2/3] Discovering Java source files...
 powershell -NoProfile -ExecutionPolicy Bypass -File gen_sources.ps1
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to generate sources.txt.
+    if exist sources.txt del sources.txt
+    exit /b 1
+)
 
-echo [2/2] Compiling with javac...
+echo [3/3] Compiling with javac...
 javac -encoding UTF-8 -cp "lib\*" -d bin @sources.txt
 
 if %errorlevel% neq 0 (

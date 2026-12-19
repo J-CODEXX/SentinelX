@@ -164,6 +164,7 @@ public class LoginFrame extends JFrame {
         String password = new String(passwordField.getPassword());
 
         if (username.isBlank() || password.isBlank()) {
+            statusLabel.setForeground(Theme.COLOR_DANGER);
             statusLabel.setText("Please enter both username and password.");
             return;
         }
@@ -189,6 +190,7 @@ public class LoginFrame extends JFrame {
                     launchRoleDashboard(session);
                 } catch (Exception ex) {
                     Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
+                    statusLabel.setForeground(Theme.COLOR_DANGER);
                     statusLabel.setText("<html>" + cause.getMessage() + "</html>");
                 }
             }
